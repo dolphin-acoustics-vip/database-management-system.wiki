@@ -1,0 +1,1 @@
+OCEAN is a database management web application for the storage and processing of passive acoustic recordings. The user guide must be closely consulted before and during operation of the program. 
