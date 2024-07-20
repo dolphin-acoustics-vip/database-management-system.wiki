@@ -1,0 +1,1 @@
+If you have any feature requests or would like to report a bug, use the [Issue Request](https://github.com/dolphin-acoustics-vip/database-management-system/issues) feature on GitHub. If reporting a bug, the details of the problem including potential error messages and the steps to reproduce the error must be detailed. Utilise the user guide before reporting a bug.
