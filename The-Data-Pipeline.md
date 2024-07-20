@@ -1,0 +1,1 @@
+A data pipeline is a process through which data is processed. OCEAN was developed to make this process simple and intuitive, however an understanding of the progression of data throughout the program is required for the safe and effective operation of the program. 
