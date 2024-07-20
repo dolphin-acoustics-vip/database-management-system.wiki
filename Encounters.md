@@ -1,0 +1,3 @@
+Encounters can be inserted, updated, or deleted, by Database and System Administrators. They are categorised through the use of the folloing data fields: date, encounter name, location, cruise name. Together, these fields **must** represent a unique key.
+
+Where possible, additional data fields such as coordinates, data source, and data type, should be entered, however are not important for the integrity of the data.
