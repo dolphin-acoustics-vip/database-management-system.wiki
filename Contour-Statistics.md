@@ -1,4 +1,4 @@
-# Contour Stats
+# Contour Statistics
 
 All of the following calculations are used to generate the Contour Statistics report. Where possible, calculations have been described in a single row in the table, however more complex logic has been described too.
 
@@ -69,6 +69,8 @@ For the following calculations, a `Sweep` is calculated for all Rows except for 
 
 For the following calculations the concept of an inflection deviates from that which is mathematically correct. To maintain legacy this idea was maintained in OCEAN. An inflection occurs whenever an upward or downward trend in the `Sweep` values are broken (i.e. UP switches to DOWN or DOWN switches to UP). A FLAT `Sweep` maintaines the previous trend. For example, UP-FLAT-FLAT-FLAT-UP-UP-UP-FLAT-FLAT-DOWN would have an inflection at the tenth data point.
 
+|Variable|Description|Logic|
+|---|---|---|
 |`NUMINFLECTIONS`|The number of inflections|The number of times an upward or downward `Sweep` trend is broken|
 |`INFLMAXDELTA`|The maximum inflection time delta|The maximum `Time` delta between two consecutive inflection points|
 |`INFLMINDELTA`|The minimum inflection time delta|The minimum `Time` delta between two consecutive inflection points|
