@@ -6,21 +6,7 @@ A **Filter** textbox is provided to reduce the number of Encounters shown in the
 
 ## Viewing Encounters
 
-Encounters can be viewed by following the **View** button on the --Encounters-- page.
-
-### Encounter Summary
-
-A summary is shown at the top of the page, displaying a number of attributes pertaining to the selected encounter. 
-
-|Field|Description|
-|---|---|
-|Encounter|Encounter name|
-|Location|Location|
-|Species|Species common name|
-|Cruise|Cruise name|
-|Recording platform|Recording platform|
-|Data source|Data source|
-|Recording counter|Calculated field detailing the number of recordings in this encounter|
+Encounters can be viewed by following the **View** button on the --Encounters-- page. See [here](https://github.com/dolphin-acoustics-vip/database-management-system/wiki/The-Data-Pipeline#encounter) for a comprehensive description of what an encounter is, and the data fields that belong to one.
 
 ### Accessing recordings
 
@@ -32,7 +18,7 @@ The table of recordings contains general recording information such as the start
 
 
 
-## Add an encounter
+## Add an encounter (ADMIN)
 
 
 </details>
