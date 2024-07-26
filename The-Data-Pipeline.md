@@ -14,7 +14,7 @@ erDiagram
 
 An Encounter is defined as a short period of time in which a number of passive acoustic recordings are taken on a single species of marine animal. The following data fields are attributed to an Encounter.
 
-_Note: Bold and italicised field names identify unique data requirements. If more than one field are as such, then together they must be unique._
+_**Note: Bold and italicised field names identify unique data requirements. If more than one field are as such, then together they must be unique.**_
 |Field|Description|
 |---|---|
 |_**Encounter Name**_|The identifier attributed to a said encounter. This ought to be unique however it is said that accross years and different organisations making encounters, duplicate values have arisen.|
@@ -30,7 +30,7 @@ _Note: Bold and italicised field names identify unique data requirements. If mor
 
 A Recording is defined as a single event during which a passive acoustic audiotape has been made in an encounter. The following data fields are attributed to a Recording.
 
-_Note: Bold and italicised field names identify unique data requirements. If more than one field are as such, then together they must be unique._
+_**Note: Bold and italicised field names identify unique data requirements. If more than one field are as such, then together they must be unique.**_
 |Field|Description|
 |---|---|
 |_**Encounter**_|The Encounter item to which the Recording belongs (i.e. the Recording was made during this Encounter).|
@@ -48,7 +48,7 @@ Within a Recording are also the following files:
 
 A Selection is defined as a single short clip during a recording during which an event of significance takes place, such as an acoustic whistle or click. The following data fields are attributed to a Selection.
 
-_Note: Bold and italicised field names identify unique data requirements. If more than one field are as such, then together they must be unique._
+_**Note: Bold and italicised field names identify unique data requirements. If more than one field are as such, then together they must be unique.**_
 |Field|Description|
 |---|---|
 |_**Recording**_|The Recording item to which the Selection belongs (i.e. the clip was taken from this Recording).|
