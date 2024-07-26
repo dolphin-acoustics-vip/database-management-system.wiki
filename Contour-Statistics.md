@@ -1,4 +1,8 @@
-# Contour Statistics
+# Creating Export
+
+Contour Statistics are automatically calculated when Contour Files are uploaded to a recording in OCEAN. In the Recording Summary page, click on **Download Contour Stats** to save a comma separated values file to your local file system. This file will include contour stats for ONLY selections which have been validated. 
+
+# Calculation Details
 
 All of the following calculations are used to generate the Contour Statistics report. Where possible, calculations have been described in a single row in the table, however more complex logic has been described too.
 
