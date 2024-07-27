@@ -54,7 +54,7 @@ _**Note: Bold and italicised field names identify unique data requirements. If m
 |_**Recording**_|The Recording item to which the Selection belongs (i.e. the clip was taken from this Recording).|
 |_**Selection Number**_|The unique identifier of this selection as an incrementing integer.|
 |Selection Table fields|A number of fields taken from this Selection's row in the Selection Table (see here - link TBD)
-|Contour Statistics calculations|A number of calculations made for a selection on the upload of a Contour File (see [here](https://github.com/dolphin-acoustics-vip/database-management-system/wiki/Contour-Statistics))
+|Contour Statistics calculations|A number of calculations made for a selection on the upload of a Contour File (see [here](Contour-Statistics))
 
 Within a Selection are also the following files:
 
