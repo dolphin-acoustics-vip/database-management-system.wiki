@@ -83,3 +83,12 @@ _**WARNING**_: This should only be done in the event of an accidental error in t
 The Selection Table can be deleted using the *Delete* which is only shown if a selection table exists in the first place. Deleting the selection table will remove all its metadata from the selections (such as annotations). It will not, however, remove any selection records that were automatically created with the upload of the selection table. These should be deleted manually, if required. 
 
 Deleting a Selection Table will reset all traced confirmation statuses for each selection.
+
+
+## View All Assignments
+
+All recordings currently assigned to you are found in the **Home** page. The recordings can be accessed through the hyperlink on the recording start date.
+
+![image](https://github.com/user-attachments/assets/abe0a15e-54ce-4b13-af1c-7dfebaa51f95)
+
+It is your goal to ensure all Assignments are completed. All non-completed assignments are shown at the top of the Current Assignments table, whilst all completed assignments at the bottom. Any assignments which have been flagged by administrators show ACTION REQUIRED in the Admin Review column, and are placed at the top of the table. 
