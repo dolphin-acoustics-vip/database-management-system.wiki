@@ -2,7 +2,11 @@ A data pipeline is a process through which data is processed. OCEAN was develope
 
 ## Program Structure
 
-There are three core components of the data pipeline in this program: the encounter, the recording, and the selection. The relationship between these three components are outlined in the diagram, or in language: an encounter has zero or more recordings, and a recording has zero or more selections.
+### Core Components
+
+- **Encounter**: Represents a short period during which passive acoustic recordings are made for a specific marine animal species.
+- **Recording**: Represents a single event of acoustic recording within an Encounter.
+- **Selection**: Represents a short clip within a Recording where a significant acoustic event occurs.
 
 ```mermaid
 erDiagram
@@ -12,75 +16,70 @@ erDiagram
 
 ### Encounter
 
-An Encounter is defined as a short period of time in which a number of passive acoustic recordings are taken on a single species of marine animal. The following data fields are attributed to an Encounter.
+An Encounter is defined as a specific period where recordings are taken for a particular species. Each Encounter has the following fields:
 
 _**Note: Bold and italicised field names identify unique data requirements. If more than one field are as such, then together they must be unique.**_
-|Field|Description|
-|---|---|
-|_**Encounter Name**_|The identifier attributed to a said encounter. This ought to be unique however it is said that accross years and different organisations making encounters, duplicate values have arisen.|
-|_**Location**_|The approximate location where the encounter was made. This is usually the name of a country, sea or ocean.|
-|**Species**|The target species for that encounter.|
-|Cruise|The cruise on which the encounter was made. If data is unavailable this may be populated with the land station, other unique information, or simply left blank.|
-|GPS Coordinates|More specific location information on the encounter. This may also be left blank.|
-|Notes|Additional text-based information on the encounter that did not fit into the predefined fields.|
-|Recording Platform|The method of recording used for the encounter.|
-|Data Source|The origin of the data, such as a person or organisation.|
+|Field|Integrity|Description|
+|---|---|---
+|Encounter Name|Unique within group|Unique identifier for the Encounter (may not be unique across different years or organisations).|
+|Location|Unique within group|General location of the Encounter (e.g., country, sea, or ocean).|
+|Species|Unique within group|Target species for the Encounter.|
+|Cruise|Optional|Identifier for the cruise or land station where the Encounter was made.|
+|GPS Coordinates|Optional|Specific location details.|
+|Recording Platform|Optional|Method used for recording.|
+|Data Source|Optional|Origin of the data (person or organisation).|
 
 ### Recording
 
-A Recording is defined as a single event during which a passive acoustic audiotape has been made in an encounter. The following data fields are attributed to a Recording.
+A Recording is a single event of acoustic recording within an Encounter. Each Recording has the following fields:
 
-_**Note: Bold and italicised field names identify unique data requirements. If more than one field are as such, then together they must be unique.**_
-|Field|Description|
-|---|---|
-|_**Encounter**_|The Encounter item to which the Recording belongs (i.e. the Recording was made during this Encounter).|
-|_**Start Time**_|A date and time which identifies the start of the recording.|
+|Field|Integrity|Description|
+|---|---|---|
+|Encounter|Unique within group|The Encounter item to which the Recording belongs (i.e. the Recording was made during this Encounter).|
+|Start Time|Unique within group|A date and time which identifies the start of the recording.|
 
 
-Within a Recording are also the following files:
+Recordings also include the following files:
 
 |File|Formats|Description|
 |---|---|---|
-|Recording File|.wav|The passive acoustic audiotape taken during the Recording|
-|Selection Table|.txt or .csv in TSV or CSV|Tabular data containing metadata on the Recording's selections|
+|Recording File|.wav|The audio file of the Recording.|
+|Selection Table|.txt or .csv in TSV or CSV|Metadata table for the Recording's Selections.|
 
 ### Selection
 
-A Selection is defined as a single short clip during a recording during which an event of significance takes place, such as an acoustic whistle or click. The following data fields are attributed to a Selection.
+A Selection is a short audio clip within a Recording where a significant event occurs. Each Selection has the following fields
 
-_**Note: Bold and italicised field names identify unique data requirements. If more than one field are as such, then together they must be unique.**_
-|Field|Description|
-|---|---|
-|_**Recording**_|The Recording item to which the Selection belongs (i.e. the clip was taken from this Recording).|
-|_**Selection Number**_|The unique identifier of this selection as an incrementing integer.|
-|Selection Table fields|A number of fields taken from this Selection's row in the Selection Table (see here - link TBD)
-|Contour Statistics calculations|A number of calculations made for a selection on the upload of a Contour File (see [here](Contour-Statistics))
+|Field|Integrity|Description|
+|---|---|---|
+|Recording|Unique within group|The Recording to which the Selection belongs.|
+|Selection Number|Unique within group|Unique identifier for the Selection.|
+|Selection Table fields|Metadata fields from the Selection's row in the Selection Table.|
+|Contour Statistics calculations|Calculations made for the Selection upon uploading a Contour File.|
 
-Within a Selection are also the following files:
+Selections also include the following files:
 
 |File|Formats|Description|
 |---|---|---|
-|Selection File|.wav|The short audio clip taken for this Selection.|
-|Contour File|.csv in CSV|Tabular data containing metadata on a contour trace of the Selection File.|
+|Selection File|.wav|The audio clip of the Selection.|
+|Contour File|.csv, .xlsx, .xls, .txt (TSV)|Metadata on the contour trace of the Selection File.|
 
 
 ## File Formats
 
 ### Recording File
 
-A passive acoustic audio recording in waveform audio file format (.wav)
+A passive acoustic audio recording in Waveform Audio File Format (.wav).
 
 ### Selection File
 
-A short clip taken from a Recording File in waveform audio file format (.wav)
+An audio clip taken from a Recording File in Waveform Audio File Format (.wav).
 
 ### Selection Table
 
-Tabular data containing metadata for all Selection Files in Microsoft Excel Spreadsheet (.xslx or .xls),  Comma Separated Value (.csv), or Tab Separated Value (.txt) formats.
+A table containing metadata for all Selection Files. Acceptable formats include Microsoft Excel (.xls, .xlsx), CSV (.csv), or TSV (.txt).
 
-When a Selection Table is imported into OCEAN, all rows are checked for validity and processed. Each row in the Selection Table contains metadata for a single Selection. Each Recording should contain a single Selection Table with entries for all Selections in that Recording. 
-
-For the selection table to be valid, the following columns should be included in any order (note only columns marked with * are strictly necessary for the import to succeed). Datatypes must be strictly adhered to.
+For the Selection Table to be valid, it must include the following columns (only columns marked with * are strictly necessary for import):
 
 |Column Name (Case Sensitive|Descriptionm|Data Type|
 |---|---|---|
@@ -89,11 +88,12 @@ For the selection table to be valid, the following columns should be included in
 |Channel|Channel number|Integer (up to 127)|
 |Begin Time (s)|Begin time in seconds|Floating point number|
 |End time (s)|End time in seconds|Floating point number|
-|Low Freq (Hz)|Low frequency of the spectrogram in Hertz|Floating point number|
-|High Freq (Hz)|High frequency of the spectrogram in Hertz|Floating point number|
-|Delta Time (s)|Duration in seconds: End time (s) - Begin time (s)|Floating point number|
-|Delta Freq (Hz)|Frequency range in Hertz: High Freq (Hz) - Low Freq (Hz)|Floating point number|
-|Average Power Density (db FS/Hz)|Average power density in decibels relative to the full scale per Hertz for the spectrogram|Floating point number|
-|Annotation*|An estimate for whether the spectrogram is traceable, either 'Y' or 'y' for yes, 'M' or 'm' for maybe, 'N' or 'n' for no; any values that fall outside of these categories are assigned 'M' for maybe|Text (up to 30 characters)|
+|Low Freq (Hz)|Low frequency in Hertz|Floating point number|
+|High Freq (Hz)|High frequency in Hertz|Floating point number|
+|Delta Time (s)|Duration in seconds|Floating point number|
+|Delta Freq (Hz)|Frequency range in Hertz|Floating point number|
+|Average Power Density (db FS/Hz)|Average power density in decibels relative to the full scale per Hertz|Floating point number|
+|Annotation*|Spectrogram traceability estimate ('Y' for yes, 'M' for maybe, 'N' no)|Text (up to 30 characters)|
 
+**Note:** the Annotation column is usually generated manually during the Selection File extraction, so may not exactly fit into the 'Y', 'M', 'N' categories. Lowercase values are automatically mapped to their uppercase counterparts, and any foreign values are mapped to 'M' for maybe.
 
