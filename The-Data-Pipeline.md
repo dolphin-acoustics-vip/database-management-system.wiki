@@ -62,3 +62,38 @@ Within a Selection are also the following files:
 |---|---|---|
 |Selection File|.wav|The short audio clip taken for this Selection.|
 |Contour File|.csv in CSV|Tabular data containing metadata on a contour trace of the Selection File.|
+
+
+## File Formats
+
+### Recording File
+
+A passive acoustic audio recording in waveform audio file format (.wav)
+
+### Selection File
+
+A short clip taken from a Recording File in waveform audio file format (.wav)
+
+### Selection Table
+
+Tabular data containing metadata for all Selection Files in Microsoft Excel Spreadsheet (.xslx or .xls),  Comma Separated Value (.csv), or Tab Separated Value (.txt) formats.
+
+When a Selection Table is imported into OCEAN, all rows are checked for validity and processed. Each row in the Selection Table contains metadata for a single Selection. Each Recording should contain a single Selection Table with entries for all Selections in that Recording. 
+
+For the selection table to be valid, the following columns should be included in any order (note only columns marked with * are strictly necessary for the import to succeed). Datatypes must be strictly adhered to.
+
+|Column Name (Case Sensitive|Descriptionm|Data Type|
+|---|---|---|
+|Selection*|Selection number|Integer|
+|View|View description|Text (up to 30 characters)|
+|Channel|Channel number|Integer (up to 127)|
+|Begin Time (s)|Begin time in seconds|Floating point number|
+|End time (s)|End time in seconds|Floating point number|
+|Low Freq (Hz)|Low frequency of the spectrogram in Hertz|Floating point number|
+|High Freq (Hz)|High frequency of the spectrogram in Hertz|Floating point number|
+|Delta Time (s)|Duration in seconds: End time (s) - Begin time (s)|Floating point number|
+|Delta Freq (Hz)|Frequency range in Hertz: High Freq (Hz) - Low Freq (Hz)|Floating point number|
+|Average Power Density (db FS/Hz)|Average power density in decibels relative to the full scale per Hertz for the spectrogram|Floating point number|
+|Annotation*|An estimate for whether the spectrogram is traceable, either 'Y' or 'y' for yes, 'M' or 'm' for maybe, 'N' or 'n' for no; any values that fall outside of these categories are assigned 'M' for maybe|Text (up to 30 characters)|
+
+
