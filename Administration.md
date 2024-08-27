@@ -73,3 +73,73 @@ The following buttons are available for extracting data:
 * **Download CTR Files**: download the all [CTR Files]() for the Recording, automatically generated from each [Contour File]() in a compressed folder. 
 * **Download Contour Files**: download all [Contour Files]() uploaded to the Recording.
 * **Download Selection Files: download all [Selection Files]() uploaded to the Recording.
+
+## Data Hub
+
+The Data Hub is a page on which you can see a number of statistics relating to the overall functionality of OCEAN.
+
+### Filters
+Upon the selection of a filter, all statistics on the page are refreshed, and limited only to the selected filters.
+* Date range: filter by a historical time period (in days, months, or years) or select a particular date to view data statistics from.
+* Select individual species: use the checkbox to limit the results to one or more species.
+* User filter: begin typing to search users and limit the statistics to those pertaining to a particular user.
+
+### Selection Statistics
+A number of statistics pertaining to selections:
+
+|Statistic|Description|
+|---|---|
+|Selections uploaded|The number of selection files that have been uploaded|
+|Contours uploaded|The number of contour files that have been uploaded|
+|Annotation rejection rate|The rate of times the `traced` value of a selection has differed from its `annotation` (e.g. annotation is `Y` and traced `False`. If an annotation is `M`, regardless of the trace being `True` or `False`, it is not counted as a rejection)
+
+#### Traced Contours
+A number of statistics pertaining to the status of individual selections, broken down by species. Note that filtering by species (above) will impact this table by only showing species in the table that have been selected.
+
+|Statistic|Description|
+|---|---|
+|Traced|The number of selections that have been traced (note this refers to whether they have been confirmed or not)|
+|Deactivated|The number of selections that have been deactivated|
+|Not traced|The number of selections that have been created but not yet traced (note this refers to whether they have not been confirmed yet|
+
+#### Number of Uploaded Selection and Contour File Contributions
+A bar graph over time showing Selection File and Contour File uploads for different species (see legend). 
+
+### User Contributions
+
+#### Species Aggregate Traces
+A line graph showing the aggregate of traces for a particular species over time. Note that the aggregate count begins at 0 as at the date range selected in the filter. It will not necessarily be indicative of the overall number of traces if the date range is set to begin after the first trace was done.
+
+The date of a trace is assumed to be the date of which the contour file was uploaded.
+
+#### Selection File Contributions By User
+A broken down summary of selection file uploads for each user.
+
+#### Contour File Contributions By User
+A broken down summary of contour file uploads for each user.
+
+### Recordings and Assignments
+
+#### Recording Statistics
+A summary of all recordings broken down by species (rows) and recording status (columns). The `Progress` column is a measure of the number of recordings that have been reviewed in comparison to the total number of recordings for each species.
+
+#### Unassigned Reccordings
+All recordings that have been created but not yet assigned to a user. The table is not shown if there are no unassigned recordings. Access the recording by clicking the hyperlink in the `Recording` column.
+
+#### Completed Recrordings
+All recordings that have been reviewed and marked as complete by an administrator. The table is not shown if there are no complete recordings for the selected filters. Access the recording by clicking the hyperlink in the `Recording` column.
+
+#### On Hold Recordings
+Recordings that have been rejected by an administrator. The table is not shown if there are no complete recordings for the selected filters. Access the recording by clicking the hyperlink in the `Recording` column.
+
+#### Assignment Statistics
+A broken down summary by species of all assignments that have been made for recordings. 
+
+|Statistic|Description|
+|---|---|
+|Assignments|Total number of assignments for a species (total of `Open Assignments` and `Completed Assignments`)|
+|Open Assignments|Total number of assignments that have not yet been completed for a species|
+|Completed Assignments|Total number of assignments that have been completed for a species (note this does not necessarily refer to whether they have been reviewed by an administrator)|
+
+#### Current Open Assignments
+A table of all recordings which are in progress (i.e. they have been assigned however not yet completed nor reviewed by an administrator). Access the recording by clicking the hyperlink in the `Recording` column. Note that the number of recordings in this table should correspond with the total count of the `Open Assignments` table above.
