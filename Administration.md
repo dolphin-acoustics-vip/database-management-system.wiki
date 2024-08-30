@@ -1,5 +1,96 @@
 Certain features are only accessible to Database Administrators and System Administrators. These usually concern the management of data beyond the scope of a general user, or the management of OCEAN itself.
 
+## Archive Mode
+A way to view the program in a historical state. Archive mode can be activated through the [Administration Portal]() or via *Audit History* tables provided on most data pages.
+
+When in archive mode, a red bar is consistently shown at the top of each page, giving the date and time of the program snapshot, and a button to return back to a live program state.
+
+>Note: archive mode restricts access to the program in a view-only state. All insertion, modification and deletion actions are disabled.
+
+## Administration Portal
+An area where program and user data can be created, modified or deleted.
+
+### User Management
+Users are used to track individual process and organise data through assignments. Users may take on the following roles, each having different access permissions:
+
+>Note: the term **modify** is used to describe any action on data the changes it (insert, update, delete).
+
+||View Only|General User|Database Administrator|System Administrator|
+|---|---|---|---|---|
+|View [encounters]()|X|X|X|X|
+|View [recordings]()|X|X|X|X|
+|View [selections]()|X|X|X|X|
+|Modify [selections]()||X|X|X|
+|View [archive mode]()|||X|X|
+|View [administration portal]()|||X|X|
+|View [data hub]()|||X|X|
+|View [health centre]()|||X|X|
+|Modify [encounters]()|||X|X|
+|Modify [recordings]()|||X|X|
+|Modify [data sources]()|||X|X|
+|Modify [recording platforms]()|||X|X|
+|Modify [species']()|||X|X|
+|Modify [users]()||||X|
+
+
+
+Users can be added, updated or deleted by clicking on the **Users** buton in the [Administration Portal]().
+
+> This section is only accessible by system administrators.
+
+#### Types of Users
+
+Users and temporary users differ in the following ways:
+
+|Metric|User|Temporary User|
+|---|---|---|
+|Login method|Email and password|Access code and password|
+|Default expiry|1 year|1 month|
+|Role|Any of the available [roles]()|View only|
+
+#### Modify Users
+
+Two tables are shown (one for users and the other for temporary users). 
+
+>Users and temporary users are identical, besides the fact that users use email (mutable) to log in and temporary users use an access code (immutable). The email and access code are collectively referred to as a Login ID
+
+|Field|Description|
+|---|---|
+|Login ID (email or access code)|The login ID for the user|
+|Status|Either *Active* or *Inactive* (can be toggled when editing a user)
+|Name|The name of the user|
+|Expiry|The date after which the user will no longer be able to access their account|
+|Role|The role of the user (see [roles]())|
+|Actions|A button to view the user (temporary users also have abutton to copy their access code and password to the clipboard)
+
+>Note: *Inactive* users are shown at the bottom of the table with a red background.
+
+A user can be modified by selecting the *View* button accessible on each row in the user table. A user can be created by selecting the **Add New User** or **Add New Temporary User** buttons. The menu for modifying or editing users are the same:
+
+|Field|Details|
+|---|---|
+|Login ID (email)|Change the user's login ID. Not available for temporary users as the access code is immutable|
+|Password|Change the password of a user. It is impossible to see a password, so resetting is the only option in the case of a lost password|
+|Expiry|Set the expiry date|
+|Is Active|Activate or deactivate the user by clicking a checkbox|
+
+### Data Sources
+A [data source]() can be added, modified or removed using the menu provided. 
+
+A filter is provided to limit the data sources visible in the table. To add a new data source, click **Add New Data Source** above the table. To access/edit a data source, click the **View** button for the respective row in the table. To delete a data source, click the **Delete** button for the respective row in the table.
+
+### Recording Platforms
+A [recording platform]() can be added, modified or removed using the menu provided.
+
+A filter is provided to limit the recording platforms visible in the table. To add a new recording platform, click **Add New Recording Platform** above the table. To access/edit a recording platform, click the **View** button for the respective row in the table. To delete a recording platform, click the **Delete** button for the respective row in the table.
+
+### Species
+A [species]() can be added, edited or deleted using the menu provided.
+
+A filter is provided to limit the species' visible in the table. To add a new species, click **Add New Species** above the table. To access/edit a species, click the **Edit** button for the respective row in the table. To delete a species, click the **Delete** button for the respective row in the table.
+
+>Warning: editing the *scientific name** of a species has the unlikely chance of introducing inconsistencies into the [File Space]() as many paths need to be renamed. It is recommended that scientific names remain unchanged.
+
 ## Encounters
 
 ### Adding an Encounter
@@ -143,3 +234,24 @@ A broken down summary by species of all assignments that have been made for reco
 
 #### Current Open Assignments
 A table of all recordings which are in progress (i.e. they have been assigned however not yet completed nor reviewed by an administrator). Access the recording by clicking the hyperlink in the `Recording` column. Note that the number of recordings in this table should correspond with the total count of the `Open Assignments` table above.
+
+
+## Health Centre
+A page displaying a metric of the health of all data in OCEAN.
+
+
+### Filters
+Upon the selection of a filter, all statistics on the page are refreshed, and limited only to the selected filters.
+* Date range: filter by a historical time period (in days, months, or years) or select a particular date to view data statistics from.
+* Select individual species: use the checkbox to limit the results to one or more species.
+* User filter: begin typing to search users and limit the statistics to those pertaining to a particular user.
+
+### Health Score
+
+The health score is a percentage describing any issues apparent in the database. An aim should be to have as high a health score as possible.
+
+The following impact the health score:
+* **No selection file**: when a selection is created but no selection file uploaded.
+* **Abandoned selections**: when a selection is created but not confirmed.
+
+A detailed list of all selections with issues (above) is given below the health score. A button is provided for each recording to give easy access to those selections.

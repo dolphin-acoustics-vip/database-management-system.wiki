@@ -85,6 +85,13 @@ The Selection Table can be deleted using the *Delete* which is only shown if a s
 Deleting a Selection Table will reset all traced confirmation statuses for each selection.
 
 
+#### Confirming a selection
+A critical part of the data pipeline includes confirming whether a selection has or has not been traced. In the following cases will result in an automatic confirmation:
+* A contour was uploaded.
+* An annotation of 'N' was made and no contour file was uploaded.
+
+Where an annotation of 'M' or 'Y' are made and no contour file uploaded, a manual confirmation is needed.
+
 ## View All Assignments
 
 All recordings currently assigned to you are found in the **Home** page. The recordings can be accessed through the hyperlink on the recording start date.
@@ -92,3 +99,5 @@ All recordings currently assigned to you are found in the **Home** page. The rec
 ![image](https://github.com/user-attachments/assets/abe0a15e-54ce-4b13-af1c-7dfebaa51f95)
 
 It is your goal to ensure all Assignments are completed. All non-completed assignments are shown at the top of the Current Assignments table, whilst all completed assignments at the bottom. Any assignments which have been flagged by administrators show ACTION REQUIRED in the Admin Review column, and are placed at the top of the table. 
+
+
