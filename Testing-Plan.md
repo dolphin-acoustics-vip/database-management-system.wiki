@@ -21,4 +21,14 @@ OCEAN currently has a number of automated tests that prevent faulty code from en
 |General|Verify spectogram and contour plots|Check a spectogram and contour plot graph are generated in a selection with both a selection file and contour file|
 |General|Verify spectogram plot|Check a spectogram is generated in a selection with only a selection file (no contour file)|
 
-|General|Verify 
+
+The following success criteria are defined for manual testing. Points (i) to (iii) concern simple uploading and downloading of files. Point (iv) concerns calculations. Points (v) to (vii) concern ensuring synchronisation between the database and filespace despite changing metadata. These success criteria are unpacked in more detail on the Wiki along with a detailed testing instruction plan:
+(i)	Insert, extract, and delete a number of recording files.
+(ii)	Insert, extract, and delete a large number of selection and contour files.
+(iii)	Insert, extract, and delete selection table files (in txt and csv).
+(iv)	Extract contour statistics (both for individual recordings and encounters as a whole).
+(v)	Alter species metadata and verify all files are successfully moved.
+(vi)	Alter recording metadata and verify all files are successfully moved.
+(vii)	Alter selection metadata and verify all files are successfully moved.
+(viii)	Ensure datahub and health centre reflect all changes made prior.
+
