@@ -1,128 +1,115 @@
-Certain features are only accessible to Database Administrators and System Administrators. These usually concern the management of data beyond the scope of a general user, or the management of OCEAN itself.
-
-## Archive Mode
-A way to view the program in a historical state. Archive mode can be activated through the [Administration Portal]() or via *Audit History* tables provided on most data pages.
-
-When in archive mode, a red bar is consistently shown at the top of each page, giving the date and time of the program snapshot, and a button to return back to a live program state.
-
->Note: archive mode restricts access to the program in a view-only state. All insertion, modification and deletion actions are disabled.
 
 ## Administration Portal
-An area where program and user data can be created, modified or deleted.
 
-### User Management
-Users are used to track individual process and organise data through assignments. Users may take on the following roles, each having different access permissions:
+> [Access level](/Home#user-access-levels) 2 or higher
 
->Note: the term **modify** is used to describe any action on data the changes it (insert, update, delete).
+View, insert, update and delete administrative data. See below more more specific information on individual elements of the *administration portal*.
 
-||View Only|General User|Database Administrator|System Administrator|
-|---|---|---|---|---|
-|View [encounters]()|X|X|X|X|
-|View [recordings]()|X|X|X|X|
-|View [selections]()|X|X|X|X|
-|Modify [selections]()||X|X|X|
-|View [archive mode]()|||X|X|
-|View [administration portal]()|||X|X|
-|View [data hub]()|||X|X|
-|View [health centre]()|||X|X|
-|Modify [encounters]()|||X|X|
-|Modify [recordings]()|||X|X|
-|Modify [data sources]()|||X|X|
-|Modify [recording platforms]()|||X|X|
-|Modify [species']()|||X|X|
-|Modify [users]()||||X|
+### Archive Mode
 
+View the program in a historical state. Use the selector to choose a time at which to view the database. Insert, update and delete actions are disabled in archive mode.
 
+> Note: the time of archive mode is dependent on the server, not the client. Regardless of where the app is being accessed from, the time must be entered in GMT (or BST during Summer) rather than your local timezone.
 
-Users can be added, updated or deleted by clicking on the **Users** buton in the [Administration Portal]().
+#### Soft Delete
 
-> This section is only accessible by system administrators.
+All file deletion in OCEAN is done with soft delete. This entails that the file itself is not deleted, but rather hidden from view in the live application state. When in archive mode, deleted files can be downloaded as if you were viewing the application in a live state. If an unexpected error occurs in archive mode when accessing files this is likely because the filespace was cleaned. See [filespace tool](#filespace-tool) for more information on cleaning the filespace.
 
-#### Types of Users
+### Filespace Tool
 
-Users and temporary users differ in the following ways:
+> [Access level](/Home#user-access-levels) 1
 
-|Metric|User|Temporary User|
-|---|---|---|
-|Login method|Email and password|Access code and password|
-|Default expiry|1 year|1 month|
-|Role|Any of the available [roles]()|View only|
+Manage the filespace to keep it healthy. 
 
-#### Modify Users
+#### Storage
 
-Two tables are shown (one for users and the other for temporary users). 
+Storage statistics are broken down into **system** and **filespace**. System statistics show the total, used and free space of the server on which OCEAN is hosted. Filespace statistics show the total size of the filespace.
 
->Users and temporary users are identical, besides the fact that users use email (mutable) to log in and temporary users use an access code (immutable). The email and access code are collectively referred to as a Login ID
+Follow the link *manage trash* to view all files that have been deleted from OCEAN. You have the option to permanently delete these files. Doing this will cause errors when trying to download these deleted files in [archive mode](#archive-mode).
+
+#### Invalid Links
+
+An invalid link is one where the metadata of a file exists in the database but its link to the filespace is wrong (or right but the file was removed from the filespace). To resolve an invalid link follow the information given under the **Resolve** heading of the table. The cause of an invalid link may be:
+
+- A file was renamed or moved on the server without using OCEAN
+- The database was manually edited without using OCEAN
+
+*Invalid deleted links* are the same as invalid links, but refer to softly-deleted data that no longer has a valid link to a file.
+
+#### Orphaned Files
+
+An orphaned file is one where there exists a file in the filespace with no corresponding metadata in the database. To resolve an orphaned file, delete it using the link under the **Resolve** heading of the table. This will *permanently* delete the file, so you may wish to download it first onto your system. The cause of an orphaned file may be:
+
+- A file was renamed or moved on the server without using OCEAN
+- The database was manually edited without using OCEAN
+
+Oftentimes an *invalid link* will have a corresponding *orphaned file*.
+
+### Logging Tool
+
+> [Access level](/Home#user-access-levels) 1
+
+OCEAN logs all changes to the filespace and any errors that occur. Each log item is associated to the current logged in user. The top 200 lines can be viewed in the browser, or the entire log file downloaded at once with the **Download** link.
+
+### User Management Tool
+
+> [Access level](/Home#user-access-levels) 1
+
+Insert, update or delete users. All fields in the table below can be set when adding a new user (by clicking on **Add New User**) or updating an existing user (by clicking on **View** for a particular user). Below are all the fields that pertain to a user. Note that *login ID* can not be changed after insertion.
 
 |Field|Description|
 |---|---|
-|Login ID (email or access code)|The login ID for the user|
+|Login ID|The login ID for the user (usually an email associated with their single-sign on)|
 |Status|Either *Active* or *Inactive* (can be toggled when editing a user)
 |Name|The name of the user|
-|Expiry|The date after which the user will no longer be able to access their account|
-|Role|The role of the user (see [roles]())|
-|Actions|A button to view the user (temporary users also have abutton to copy their access code and password to the clipboard)
+|Expiry|The date after which the user will become deactivated (defaults to one year from the data of creation)|
+|Access level|The [access level](/Home.md#user-access-levels) (determines the permissions of the user)|
 
 >Note: *Inactive* users are shown at the bottom of the table with a red background.
 
-A user can be modified by selecting the *View* button accessible on each row in the user table. A user can be created by selecting the **Add New User** or **Add New Temporary User** buttons. The menu for modifying or editing users are the same:
+#### Adding a New User
 
-|Field|Details|
-|---|---|
-|Login ID (email)|Change the user's login ID. Not available for temporary users as the access code is immutable|
-|Password|Change the password of a user. It is impossible to see a password, so resetting is the only option in the case of a lost password|
-|Expiry|Set the expiry date|
-|Is Active|Activate or deactivate the user by clicking a checkbox|
+Users log in using single-sign on. The *login ID* must match to the ID provided by the single-sign on service. This will usually be the email address associated with the user (including the domain).
+
+For a user to gain access to OCEAN they must be added to the whitelist on the apache server (which requires access to the backend) and be added to the user database through the OCEAN user interface. Failure to complete both of these steps will result in revoked access to OCEAN.
 
 ### Data Sources
-A [data source]() can be added, modified or removed using the menu provided. 
 
-A filter is provided to limit the data sources visible in the table. To add a new data source, click **Add New Data Source** above the table. To access/edit a data source, click the **View** button for the respective row in the table. To delete a data source, click the **Delete** button for the respective row in the table.
+A [data source]() can be inserted, updated or deleted using the menu provided. 
+
+A filter is provided to limit the data sources visible in the table. To insert a new data source, click **Add New Data Source** above the table. To view or update a data source, click the **View** button for the respective row in the table. To delete a data source, click the **Delete** button for the respective row in the table.
 
 ### Recording Platforms
-A [recording platform]() can be added, modified or removed using the menu provided.
 
-A filter is provided to limit the recording platforms visible in the table. To add a new recording platform, click **Add New Recording Platform** above the table. To access/edit a recording platform, click the **View** button for the respective row in the table. To delete a recording platform, click the **Delete** button for the respective row in the table.
+A [recording platform]() can be inserted, updated or deleted using the menu provided.
+
+A filter is provided to limit the recording platforms visible in the table. To insert a new recording platform, click **Add New Recording Platform** above the table. To view or update a recording platform, click the **View** button for the respective row in the table. To delete a recording platform, click the **Delete** button for the respective row in the table.
 
 ### Species
-A [species]() can be added, edited or deleted using the menu provided.
 
-A filter is provided to limit the species' visible in the table. To add a new species, click **Add New Species** above the table. To access/edit a species, click the **Edit** button for the respective row in the table. To delete a species, click the **Delete** button for the respective row in the table.
+A [species](/Data-Pipeline.md#species) can be inserted, updated or deleted using the menu provided.
 
->Warning: editing the *scientific name** of a species has the unlikely chance of introducing inconsistencies into the [File Space]() as many paths need to be renamed. It is recommended that scientific names remain unchanged.
+A filter is provided to limit the species visible in the table. To insert a new species, click **Add New Species** above the table. To view or update a species, click the **Edit** button for the respective row in the table. To delete a species, click the **Delete** button for the respective row in the table.
 
 ## Encounters
 
-### Adding an Encounter
+### Inserting an Encounter
 
 Click on **Add New Encounter** in the _Encounters_ page. 
 
-![image](https://github.com/user-attachments/assets/2a93a4dd-328a-4b56-a92f-f4d1427fbdb9)
+The page shows a form with entry fields and dropdowns for attributes of an Encounter. Click [here](/Data-Pipeline.md#encounter) for data requirements - if these requirements are not upheld, an error is shown on submission of the form.
 
-The page shows a form with entry fields and dropdowns for attributes of an Encounter. See [here]() for data requirements - if these requirements are not upheld, an error is shown on submission of the form.
+### Updating an Encounter
 
-![image](https://github.com/user-attachments/assets/5312605c-5c52-4e23-a548-d4a60e86f41d)
+To update an Encounter, navigate to that Encounter via the table on the _Encounters_ page and then click on **Edit Encounter**.
 
-### Editing an Encounter
-
-To edit an Encounter, navigate to that Encounter via the _Encounters_ page and then click on **Edit**.
-
-![image](https://github.com/user-attachments/assets/8d8f9d63-5161-4e9a-b03a-8948f0b4e936)
-
-A menu is shown of a form with entry fields and dropdowns, pre-populated with the attributes of the Encounter being edited. See [here]() for data requirements - if these requirements are not upheld, an error is shown on submission of the form.
-
-![image](https://github.com/user-attachments/assets/93f8d3e2-2f11-468b-af0e-e40b41de7010)
+A menu is shown of a form with entry fields and dropdowns, pre-populated with the attributes of the Encounter being edited. Click [here](/Data-Pipeline.md#encounter) for data requirements - if these requirements are not upheld, an error is shown on submission of the form.
 
 ### Deleting an Encounter
 
-Click on the **Delete** button for the desired Encounter in the _Encounters_ page. Upon clicking this button, a confirmation box appears, on which **OK* should be pressed to confirm the deletion.
+Click on the **Delete** button for the desired Encounter in the table on the _Encounters_ page. You may need to confirm the deletion if a popup appears.
 
-![image](https://github.com/user-attachments/assets/e63e754f-e658-4634-961c-759c53a223bf)
-
-**Note:** that all Recordings in an Encounter must first be deleted before deleting the Encounter. Failure to do so is met with an error message.
-
-![image](https://github.com/user-attachments/assets/df69120e-68f0-4654-9de6-9b381d528320)
-
+**Note:** that all Recordings in an Encounter must first be deleted before deleting the Encounter. This is enforced by OCEAN.
 
 ## Recordings
 

@@ -1,4 +1,5 @@
-The primary functionality of OCEAN, to store and process passive acoustic audio files, is found under the **Encounters** page in the [Navigation Bar --](). 
+OCEAN is a data management software with a primary function to facilitate the storage of passive acoustic audio
+recordings and their metadata. All actions in this documentation are accessible to users of [role](Administration#user-management) 3 or above.
 
 ## Encounters
 

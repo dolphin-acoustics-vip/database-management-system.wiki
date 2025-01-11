@@ -58,14 +58,16 @@ Information on the species that recordings are taken of.
 
 ### Encounter
 
-An Encounter is defined as a specific period where recordings are taken for a particular species. Each Encounter has the following fields:
+An *encounter* is defined as a specific period where recordings are taken for a particular species. Each encounter has the following fields and integrity requirements:
 
 |Field|Integrity|Description|
 |---|---|---
-|Encounter Name|Unique within group|Unique identifier for the Encounter (may not be unique across different years or organisations).|
+|Encounter Name|Unique within group|Unique identifier for the encounter (may not be unique across different years or organisations).|
 |Location|Unique within group|General location of the Encounter (e.g., country, sea, or ocean).|
 |Species|Unique within group|Target species for the Encounter.|
-|Cruise|Optional|Identifier for the cruise or land station where the Encounter was made.|
+|Project|Unique within group|Identifier for the project, cruise or land station where the encounter was made.|
+|File Timezone|Required|The timezone in which the metadata of recordings in the encounter are stored (usually GMT).|
+|Local Timezone|Required|The timezone in which the encounter was made (usually some offset from GMT)|
 |GPS Coordinates|Optional|Specific location details.|
 |Recording Platform|Optional|Method used for recording.|
 |Data Source|Optional|Origin of the data (person or organisation).|
