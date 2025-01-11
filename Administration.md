@@ -63,7 +63,7 @@ Insert, update or delete users. All fields in the table below can be set when ad
 |Status|Either *Active* or *Inactive* (can be toggled when editing a user)
 |Name|The name of the user|
 |Expiry|The date after which the user will become deactivated (defaults to one year from the data of creation)|
-|Access level|The [access level](/Home.md#user-access-levels) (determines the permissions of the user)|
+|Access level|The [access level](/Home#user-access-levels) (determines the permissions of the user)|
 
 >Note: *Inactive* users are shown at the bottom of the table with a red background.
 
@@ -87,7 +87,7 @@ A filter is provided to limit the recording platforms visible in the table. To i
 
 ### Species
 
-A [species](/Data-Pipeline.md#species) can be inserted, updated or deleted using the menu provided.
+A [species](/Data-Pipeline#species) can be inserted, updated or deleted using the menu provided.
 
 A filter is provided to limit the species visible in the table. To insert a new species, click **Add New Species** above the table. To view or update a species, click the **Edit** button for the respective row in the table. To delete a species, click the **Delete** button for the respective row in the table.
 
@@ -97,13 +97,13 @@ A filter is provided to limit the species visible in the table. To insert a new 
 
 Click on **Add New Encounter** in the _Encounters_ page. 
 
-The page shows a form with entry fields and dropdowns for attributes of an Encounter. Click [here](/Data-Pipeline.md#encounter) for data requirements - if these requirements are not upheld, an error is shown on submission of the form.
+The page shows a form with entry fields and dropdowns for attributes of an Encounter. Click [here](/Data-Pipeline#encounter) for data requirements - if these requirements are not upheld, an error is shown on submission of the form.
 
 ### Updating an Encounter
 
 To update an Encounter, navigate to that Encounter via the table on the _Encounters_ page and then click on **Edit Encounter**.
 
-A menu is shown of a form with entry fields and dropdowns, pre-populated with the attributes of the Encounter being edited. Click [here](/Data-Pipeline.md#encounter) for data requirements - if these requirements are not upheld, an error is shown on submission of the form.
+A menu is shown of a form with entry fields and dropdowns, pre-populated with the attributes of the Encounter being edited. Click [here](/Data-Pipeline#encounter) for data requirements - if these requirements are not upheld, an error is shown on submission of the form.
 
 ### Deleting an Encounter
 
