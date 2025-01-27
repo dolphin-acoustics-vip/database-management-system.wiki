@@ -20,15 +20,16 @@ An *encounter* is defined as a specific period where recordings are taken for a 
 
 |Field|Integrity|Description|
 |---|---|---
-|Encounter Name|Unique within group|Unique identifier for the encounter (may not be unique across different years or organisations).|
-|Location|Unique within group|General location of the Encounter (e.g., country, sea, or ocean).|
-|Species|Unique within group|Target species for the Encounter.|
-|Project|Unique within group|Identifier for the project, cruise or land station where the encounter was made.|
+|Encounter Name|Unique in group|Unique identifier for the encounter (may not be unique across different years or organisations).|
+|Location|Unique in group|General location of the Encounter (e.g., country, sea, or ocean).|
+|Species|Unique in group|Target species for the Encounter.|
+|Project|Unique in group|Identifier for the project, cruise or land station where the encounter was made.|
 |File Timezone|Required|The timezone in which the metadata of recordings in the encounter are stored (usually GMT).|
 |Local Timezone|Required|The timezone in which the encounter was made (usually some offset from GMT)|
-|GPS Coordinates|Optional|Specific location details.|
 |Recording Platform|Optional|Method used for recording.|
 |Data Source|Optional|Origin of the data (person or organisation).|
+
+> Unique in group means that collectively, all the values with such an integrity requirement, must be unique.
 
 ### Recording
 
@@ -36,9 +37,10 @@ A Recording is a single event of acoustic recording within an Encounter. Each Re
 
 |Field|Integrity|Description|
 |---|---|---|
-|Encounter|Unique within group|The Encounter item to which the Recording belongs (i.e. the Recording was made during this Encounter).|
-|Start Time|Unique within group|A date and time which identifies the start of the recording.|
+|Encounter|Unique in group|The Encounter item to which the Recording belongs (i.e. the Recording was made during this Encounter).|
+|Start Time|Unique in group|A date and time which identifies the start of the recording.|
 
+> Unique in group means that collectively, all the values with such an integrity requirement, must be unique.
 
 Recordings also include the following files:
 
@@ -53,8 +55,8 @@ A Selection is a short audio clip within a Recording where a significant event o
 
 |Field|Integrity|Description|
 |---|---|---|
-|Recording|Unique within group|The Recording to which the Selection belongs.|
-|Selection Number|Unique within group|Unique identifier for the Selection.|
+|Recording|Unique in group|The Recording to which the Selection belongs.|
+|Selection Number|Unique in group|Unique identifier for the Selection.|
 |Selection Table fields|Automatically populated|Metadata fields from the Selection's row in the Selection Table.|
 |Contour Statistics calculations|Automatically populated|Calculations made for the Selection upon uploading a Contour File.|
 
@@ -64,7 +66,7 @@ Selections also include the following files:
 |---|---|---|
 |Selection File|.wav|The audio clip of the Selection.|
 |Contour File|.csv, .xlsx, .xls, .txt (TSV)|Metadata on the contour trace of the Selection File.|
-
+|CTR File|.ctr|An automatically generated file based on the contour file - used in Artwarp.|
 
 ## File Formats
 
@@ -121,7 +123,6 @@ The CTR file contains the following variables:
 |`freqContour`|A list of all `Peak Frequency` values from the Contour File|Array of floating point numbers|
 |`tempres`|The most common difference between `Time` values from the Contour File|Floating point number|
 |`ctrlength`|The length of the contour based on the `tempres` multiplied by the number of data points in the Contour File|Floating point number|
-
 
 ### Contour Statistics
 
