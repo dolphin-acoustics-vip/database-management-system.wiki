@@ -14,48 +14,6 @@ erDiagram
     RECORDING ||--o{ SELECTION : has
 ```
 
-### Support Components
-Elements of the data pipeline that are required to support the [core components](). These largely include categorical data that are managed by administrators.
-
-#### Data Source
-Information on which individual or organisation is responsible for provisions of other data.
-
-|Field|Description|
-|---|---|
-|Name*|Person or oganisation name/identifier|
-|Phone Number 1|Phone number|
-|Phone Number 2|Secondary phone number|
-|Email 1*|Email|
-|Email 2|Secondary email|
-|Address|Organisation address (do **not** user for personal addresses)|
-|Notes|Additional information on the organisation or person|
-|Data Source Type*|Dropdown select *Person* or *Organisation* to describe the kind of data source|
-
-*\* Mandatory field*
-
->Warning: data stored in this table **must** only include personal information to the extent that it is already available on the public domain. Under no circumstance should private data be stored here.
-
-#### Recording Platform
-Information on the method used to make a recordings.
-
-|Field|Description|
-|---|---|
-|Name*|Name of the recording method|
-
-*\* Mandatory field*
-
-#### Species
-Information on the species that recordings are taken of.
-
-|Field|Description|
-|---|---|
-|Scientific Name|The species' scientific name|
-|Genus|The species' genus|
-|Common Name|The species' common name|
-
-
-
-
 ### Encounter
 
 An *encounter* is defined as a specific period where recordings are taken for a particular species. Each encounter has the following fields and integrity requirements:
